@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SHEGUARD community-reported women's safety map demo.">
+  <title>SHEGUARD | Safety Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/map.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">S</span><span>SHEGUARD<small>COMMUNITY SAFETY MAP</small></span></a>
+      <nav>
+        <a class="nav-link active" href="#overview">▦ <span>Overview</span></a>
+        <a class="nav-link" href="#map-section">⌖ <span>Safety map</span></a>
+        <a class="nav-link" href="#report-section">＋ <span>Report an incident</span></a>
+        <a class="nav-link" href="#resources">♡ <span>Emergency resources</span></a>
+        <a class="nav-link" href="#my-reports">▤ <span>My reports</span></a>
+      </nav>
+      <div class="sidebar-note"><strong>Your voice matters.</strong><p>Share information responsibly and help your community stay informed.</p></div>
+      <button id="logoutBtn" class="logout-btn">↪ Log out</button>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">COMMUNITY AWARENESS</p><h1>Safety dashboard</h1></div>
+        <div class="user-chip"><span class="avatar">U</span><span id="userName">Community member</span></div>
+      </header>
+
+      <section id="overview" class="welcome-row">
+        <div><h2>Know your surroundings.</h2><p>Explore community-submitted reports and discover useful support resources.</p></div>
+        <a class="primary-btn" href="#report-section">＋ Submit a report</a>
+      </section>
+
+      <section class="stats-grid" aria-label="Report summary">
+        <article class="stat-card"><span class="stat-icon purple">⌖</span><div><p>Community reports</p><strong id="totalReports">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon green">✓</span><div><p>Positive experiences</p><strong id="positiveReports">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon yellow">!</span><div><p>Caution reports</p><strong id="cautionReports">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon red">⚑</span><div><p>Concern reports</p><strong id="concernReports">0</strong></div></article>
+      </section>
+
+      <section id="map-section" class="panel map-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">EXPLORE YOUR AREA</p><h2>Community safety map</h2><p class="muted">Markers represent submitted reports, not verified safety ratings.</p></div>
+          <div class="map-tools"><input id="locationSearch" type="search" placeholder="Search a place…"><button id="searchBtn" class="secondary-btn">Search</button></div>
+        </div>
+        <div class="legend"><span><i class="dot green-dot"></i> Positive experience</span><span><i class="dot yellow-dot"></i> Caution</span><span><i class="dot red-dot"></i> Concern</span></div>
+        <div id="map" role="application" aria-label="Interactive community report map"></div>
+        <p class="map-footnote">Demo map starts around Hyderabad. Change the map location or search for another place. Map data © OpenStreetMap contributors.</p>
+      </section>
+
+      <div class="content-grid">
+        <section id="report-section" class="panel">
+          <div class="section-heading"><div><p class="eyebrow">CONTRIBUTE</p><h2>Report an experience</h2></div></div>
+          <form id="reportForm" class="report-form">
+            <label>Report category<select id="category" required><option value="positive">Positive experience</option><option value="caution">Caution</option><option value="concern">Safety concern</option></select></label>
+            <label>Place or area<input id="placeName" required maxlength="80" placeholder="e.g. Main road, nearby landmark"></label>
+            <label>Short description<textarea id="description" required maxlength="300" rows="3" placeholder="Describe what happened. Avoid personal identifying details."></textarea></label>
+            <div class="form-row"><label>Latitude<input id="latitude" type="number" step="any" placeholder="17.3850" required></label><label>Longitude<input id="longitude" type="number" step="any" placeholder="78.4867" required></label></div>
+            <button class="primary-btn full-btn" type="submit">Submit community report</button>
+            <p id="formMessage" class="form-message" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section id="resources" class="panel resources-panel">
+          <div class="section-heading"><div><p class="eyebrow">GET SUPPORT</p><h2>Emergency resources</h2></div></div>
+          <div class="resource-card"><span class="resource-icon">☎</span><div><strong>India emergency response</strong><p>Call 112 for emergency assistance.</p><a href="tel:112">Call 112</a></div></div>
+          <div class="resource-card"><span class="resource-icon">⌂</span><div><strong>Find nearby support</strong><p>Search the map for police stations, hospitals or other support locations.</p><button id="nearbyBtn" class="text-btn">Search nearby resources →</button></div></div>
+          <div class="notice"><strong>Important</strong><p>This website is a demonstration project. It does not contact emergency services or provide live incident verification. If you are in immediate danger, move to a safer place and contact local emergency services.</p></div>
+        </section>
+      </div>
+
+      <section id="my-reports" class="panel reports-panel">
+        <div class="section-heading"><div><p class="eyebrow">YOUR CONTRIBUTIONS</p><h2>My reports</h2></div><button id="clearReportsBtn" class="secondary-btn">Clear my demo reports</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Place</th><th>Category</th><th>Description</th><th>Date</th></tr></thead><tbody id="reportsTable"><tr><td colspan="4" class="empty-state">No reports submitted yet.</td></tr></tbody></table></div>
+      </section>
+      <footer>© 2026 SHEGUARD Demo · Built with HTML, CSS and JavaScript</footer>
+    </main>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
